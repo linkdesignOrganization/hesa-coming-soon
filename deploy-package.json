@@ -1,0 +1,12 @@
+{
+  "name": "hesa-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HESA coming soon - sitio estatico servido por server.js (zero-dep) en Azure App Service",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

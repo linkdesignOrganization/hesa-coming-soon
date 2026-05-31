@@ -1,0 +1,14 @@
+# Artefactos de empaquetado/deploy
+/deploy/
+/app.zip
+
+# Plan de migración (documento de trabajo local)
+/PLAN-migracion-app-service.md
+
+# Artefactos de validación local (Playwright, screenshots)
+/.playwright-mcp/
+/hesa-appservice-validation.png
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+name: Deploy hesa-coming-soon to Azure App Service
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'assets/**'
+      - 'server.js'
+      - 'deploy-package.json'
+      - '.github/workflows/azure-appservice-hesa-coming-soon.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage deployment package
+        run: |
+          mkdir -p deploy/site
+          cp index.html styles.css deploy/site/
+          cp -r assets deploy/site/
+          cp server.js deploy/
+          cp deploy-package.json deploy/package.json
+
+      - name: Create clean zip (forward-slash, sin ./)
+        run: |
+          cd deploy
+          zip -r -q ../app.zip site server.js package.json
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: hesa-coming-soon
+          package: app.zip

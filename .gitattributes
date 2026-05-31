@@ -1,0 +1,6 @@
+# Forzar LF en archivos que se ejecutan en el CI (ubuntu) o como script,
+# para que los bloques `run:` en bash no reciban CRLF desde Windows.
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
