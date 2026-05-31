@@ -2,8 +2,9 @@
 /deploy/
 /app.zip
 
-# Plan de migración (documento de trabajo local)
+# Documentos de trabajo locales (plan + runbook de cutover)
 /PLAN-migracion-app-service.md
+/CUTOVER-DNS-godaddy.md
 
 # Artefactos de validación local (Playwright, screenshots)
 /.playwright-mcp/
